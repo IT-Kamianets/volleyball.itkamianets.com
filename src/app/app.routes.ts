@@ -5,10 +5,10 @@ export const routes: Routes = [
 		path: '',
 		data: {
 			meta: {
-				title: 'VolleyStart — навчайся волейболу легко та сучасно',
-				titleSuffix: '',
+				title: 'Volleyball Rules Made Simple',
+				titleSuffix: ' | VolleyStart',
 				description:
-					'VolleyStart об’єднує правила волейболу, відеотренування, тактики, AI тренера, прогрес, streak system і командні режими в одному мобільному застосунку.',
+					'Learn volleyball rules, scoring, player positions, court layout, referee signals, common fouls, beach volleyball rules, and quiz practice with VolleyStart.',
 			},
 		},
 		loadComponent: () =>

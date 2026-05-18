@@ -114,4 +114,3 @@ export const LANGUAGES: readonly AppLanguage[] = [
 		population: 12,
 	},
 ];
-

@@ -23,6 +23,14 @@ export class TopbarComponent {
 
 	protected readonly mode = computed(() => this._themeService.mode() ?? 'light');
 	protected readonly languageMenuOpen = signal(false);
+	protected readonly mobileMenuOpen = signal(false);
+	protected readonly navLinks = [
+		{ label: 'Basic Rules', path: '/#basic-rules' },
+		{ label: 'Court Layout', path: '/#court-layout' },
+		{ label: 'Player Positions', path: '/#positions' },
+		{ label: 'Quiz', path: '/#quiz' },
+		{ label: 'FAQ', path: '/#faq' },
+	];
 	protected readonly languages = computed(() =>
 		this._languageService.languages().map((language) => _toAppLanguage(language)),
 	);
@@ -67,6 +75,10 @@ export class TopbarComponent {
 
 	protected toggleLanguageMenu() {
 		this.languageMenuOpen.update((open) => !open);
+	}
+
+	protected toggleMobileMenu() {
+		this.mobileMenuOpen.update((open) => !open);
 	}
 
 	protected async setLanguage(language: AppLanguage) {
