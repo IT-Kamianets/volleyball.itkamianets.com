@@ -56,6 +56,10 @@ export class TopbarComponent {
 		this.activeLanguage();
 		return `${this._translateService.translate('Switch language to')()} ${this.getNextLanguage().nativeName}`;
 	});
+	protected readonly mobileMenuLabel = computed(() => {
+		this.activeLanguage();
+		return this._translateService.translate('Open mobile menu')();
+	});
 
 	constructor() {
 		this._themeService.init();

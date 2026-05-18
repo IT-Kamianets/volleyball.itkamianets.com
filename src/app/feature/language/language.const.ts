@@ -4,7 +4,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'ua',
 		name: 'Ukrainian',
-		nativeName: 'Українська',
+		nativeName: 'Ukrainian',
 		flagSrc: 'flags/ukraine.svg',
 		htmlLang: 'uk',
 		population: 35,
@@ -28,7 +28,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'fr',
 		name: 'French',
-		nativeName: 'Français',
+		nativeName: 'Francais',
 		flagSrc: 'flags/france.svg',
 		htmlLang: 'fr',
 		population: 110,
@@ -44,7 +44,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'ro',
 		name: 'Romanian',
-		nativeName: 'Română',
+		nativeName: 'Romana',
 		flagSrc: 'flags/romania.svg',
 		htmlLang: 'ro',
 		population: 28,
@@ -60,7 +60,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'el',
 		name: 'Greek',
-		nativeName: 'Ελληνικά',
+		nativeName: 'Greek',
 		flagSrc: 'flags/greece.svg',
 		htmlLang: 'el',
 		population: 13,
@@ -68,7 +68,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'cs',
 		name: 'Czech',
-		nativeName: 'Čeština',
+		nativeName: 'Cestina',
 		flagSrc: 'flags/czechia.svg',
 		htmlLang: 'cs',
 		population: 12,
@@ -84,7 +84,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'es',
 		name: 'Spanish',
-		nativeName: 'Español',
+		nativeName: 'Espanol',
 		flagSrc: 'flags/spain.svg',
 		htmlLang: 'es',
 		population: 75,
@@ -100,7 +100,7 @@ export const LANGUAGES: readonly AppLanguage[] = [
 	{
 		code: 'pt',
 		name: 'Portuguese',
-		nativeName: 'Português',
+		nativeName: 'Portugues',
 		flagSrc: 'flags/portugal.svg',
 		htmlLang: 'pt',
 		population: 15,

@@ -100,46 +100,52 @@ export class LandingComponent {
 
 	protected readonly rules: InfoCard[] = [
 		{
-			icon: 'looks_3',
-			title: 'Three Touches',
-			text: 'A team may contact the ball up to three times before sending it over the net.',
-			detail: 'A block touch usually does not count as one of the three team contacts.',
+			icon: 'groups',
+			title: 'Rule 1 — Team Structure',
+			text: 'Each team has 6 players on the court, split between front-row and back-row roles.',
+			detail: 'Players rotate clockwise after their team wins serve possession from the opponent.',
 		},
 		{
-			icon: 'sync',
-			title: 'Rotation System',
-			text: 'Players rotate clockwise after winning the right to serve from the opponent.',
-			detail: 'Rotation order must be maintained until the ball is served.',
+			icon: 'looks_3',
+			title: 'Rule 2 — Maximum Touches',
+			text: 'A team can touch the ball a maximum of 3 times before sending it over the net.',
+			detail: 'A single player cannot hit the ball twice consecutively, except immediately after a block.',
 		},
 		{
 			icon: 'sports_volleyball',
-			title: 'Serving Rules',
-			text: 'The server must serve from behind the end line and may use underhand or overhand technique.',
-			detail: 'Stepping on or over the end line during contact is a foot fault.',
+			title: 'Rule 3 — Serving Rules',
+			text: 'The serve starts every rally, and the server must stand behind the end line.',
+			detail: 'The ball can touch the net during serve if it still crosses successfully into the opponent court.',
 		},
 		{
 			icon: 'bolt',
-			title: 'Rally Point System',
-			text: 'Every rally awards a point, regardless of which team served.',
-			detail: 'This keeps match flow fast and rewards consistent pressure.',
+			title: 'Rule 4 — Scoring System',
+			text: 'Matches are usually best of 5 sets, with standard sets played to 25 points.',
+			detail: 'Teams must win by at least 2 points, and the final set is usually played to 15.',
 		},
 		{
 			icon: 'border_clear',
-			title: 'Ball In Or Out',
-			text: 'A ball touching any part of the boundary line is in.',
-			detail: 'A ball landing completely outside the lines is out.',
+			title: 'Rule 5 — Ball In and Out',
+			text: 'The ball is in if it touches any part of the boundary line.',
+			detail: 'The ball is out if it lands completely outside the lines or touches external objects.',
 		},
 		{
 			icon: 'front_hand',
-			title: 'Net Touch',
-			text: 'Touching the net while playing the ball is a fault.',
-			detail: 'Incidental contact away from the action may be judged differently by officials.',
+			title: 'Rule 6 — Net Rules',
+			text: 'Players cannot touch the net during play while making an action on the ball.',
+			detail: 'Crossing under the net illegally or interfering with an opponent is a fault.',
+		},
+		{
+			icon: 'sync',
+			title: 'Rule 7 — Rotation Rules',
+			text: 'Teams rotate clockwise every time they win the serve from opponents.',
+			detail: 'Rotation determines serving order and legal front-row or back-row positions.',
 		},
 		{
 			icon: 'pan_tool_alt',
-			title: 'Illegal Hits',
-			text: 'The ball must be hit cleanly and cannot be caught, thrown, or carried.',
-			detail: 'Double contact may be called when one player contacts the ball twice in succession.',
+			title: 'Rule 8 — Illegal Hits',
+			text: 'Carrying, throwing, and double touches are faults when the ball is not played cleanly.',
+			detail: 'Back-row players cannot attack above the net from the front zone.',
 		},
 	];
 
@@ -258,8 +264,8 @@ export class LandingComponent {
 			answer: 'Indoor matches are commonly best of five sets. Beach matches are commonly best of three sets.',
 		},
 		{
-			question: 'What is a rotation fault?',
-			answer: 'A rotation fault happens when players are not in the correct order or position at the moment of serve.',
+			question: 'How long does a volleyball match last?',
+			answer: 'Match length varies, but many indoor matches last from 60 to 120 minutes depending on rallies and number of sets.',
 		},
 	];
 

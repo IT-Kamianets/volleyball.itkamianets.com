@@ -72,7 +72,7 @@
 			<button
 				class="theme-interactive theme-focus inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/10 text-white hover:bg-white/15 lg:hidden"
 				[attr.aria-expanded]="mobileMenuOpen()"
-				aria-label="Open mobile menu"
+				[attr.aria-label]="mobileMenuLabel()"
 				(click)="toggleMobileMenu()"
 				type="button"
 			>

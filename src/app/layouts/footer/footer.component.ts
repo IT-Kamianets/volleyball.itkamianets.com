@@ -36,5 +36,9 @@ export class FooterComponent {
 			label: 'Quiz',
 			path: '/#quiz',
 		},
+		{
+			label: 'Privacy policy',
+			path: '/#footer',
+		},
 	]);
 }
