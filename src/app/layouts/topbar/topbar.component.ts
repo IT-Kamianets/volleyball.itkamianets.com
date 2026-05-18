@@ -25,11 +25,13 @@ export class TopbarComponent {
 	protected readonly languageMenuOpen = signal(false);
 	protected readonly mobileMenuOpen = signal(false);
 	protected readonly navLinks = [
-		{ label: 'Basic Rules', path: '/#basic-rules' },
-		{ label: 'Court Layout', path: '/#court-layout' },
-		{ label: 'Player Positions', path: '/#positions' },
-		{ label: 'Quiz', path: '/#quiz' },
-		{ label: 'FAQ', path: '/#faq' },
+		{ label: 'Home', path: '/' },
+		{ label: 'Rules', path: '/rules' },
+		{ label: 'Basic Rules', path: '/rules#basic-rules' },
+		{ label: 'Court Layout', path: '/rules#court-layout' },
+		{ label: 'Player Positions', path: '/rules#positions' },
+		{ label: 'Quiz', path: '/rules#quiz' },
+		{ label: 'FAQ', path: '/rules#faq' },
 	];
 	protected readonly languages = computed(() =>
 		this._languageService.languages().map((language) => _toAppLanguage(language)),

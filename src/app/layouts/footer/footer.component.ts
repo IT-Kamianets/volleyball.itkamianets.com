@@ -21,20 +21,28 @@ export class FooterComponent {
 	protected readonly currentYear = new Date().getFullYear();
 	protected readonly pageLinks = computed<FooterPageLink[]>(() => [
 		{
+			label: 'Home',
+			path: '/',
+		},
+		{
+			label: 'Rules',
+			path: '/rules',
+		},
+		{
 			label: 'Basic Rules',
-			path: '/#basic-rules',
+			path: '/rules#basic-rules',
 		},
 		{
 			label: 'Court Layout',
-			path: '/#court-layout',
+			path: '/rules#court-layout',
 		},
 		{
 			label: 'Player Positions',
-			path: '/#positions',
+			path: '/rules#positions',
 		},
 		{
 			label: 'Quiz',
-			path: '/#quiz',
+			path: '/rules#quiz',
 		},
 		{
 			label: 'Privacy policy',

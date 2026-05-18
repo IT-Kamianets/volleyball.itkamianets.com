@@ -1,0 +1,302 @@
+<section class="rules-page relative isolate overflow-hidden">
+	<div class="rules-mesh" aria-hidden="true"></div>
+	<div class="rules-particles" aria-hidden="true">
+		<span></span><span></span><span></span><span></span><span></span>
+	</div>
+
+	<section class="hero-shell" aria-labelledby="rules-title">
+		<div class="hero-copy reveal">
+			<p class="eyebrow" translate>VolleyStart Rules Academy</p>
+			<h1 id="rules-title" translate>Volleyball Rules Made Simple</h1>
+			<p class="hero-lead" translate>
+				Learn official volleyball rules, scoring systems, positions, and gameplay fundamentals with interactive lessons.
+			</p>
+
+			<div class="hero-actions">
+				<a class="cta cta--primary" href="#basic-rules">
+					<span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+					<span translate>Start Learning</span>
+				</a>
+				<a class="cta cta--secondary" href="#signals">
+					<span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+					<span translate>Watch Tutorials</span>
+				</a>
+			</div>
+
+			<div class="stats-grid" aria-label="VolleyStart learning stats">
+				@for (stat of stats; track stat.label) {
+					<div class="metric reveal">
+						<strong>{{ stat.value }}</strong>
+						<span [translate]="stat.label"></span>
+					</div>
+				}
+			</div>
+		</div>
+
+		<div class="app-showcase reveal" aria-label="VolleyStart mobile app preview">
+			<div class="floating-card floating-card--top">
+				<span class="material-symbols-outlined" aria-hidden="true">emoji_events</span>
+				<strong translate>Rule streak</strong>
+				<small translate>12 days</small>
+			</div>
+			<div class="phone-mockup">
+				<div class="phone-status">
+					<span></span>
+					<span>VolleyStart</span>
+				</div>
+				<div class="lesson-hero">
+					<p translate>Today lesson</p>
+					<h2 translate>Rotation Basics</h2>
+					<div class="progress-line"><span></span></div>
+				</div>
+				<div class="mini-scoreboard">
+					<div><span translate>Home</span><strong>24</strong></div>
+					<div><span translate>Away</span><strong>22</strong></div>
+				</div>
+				<div class="lesson-stack">
+					<div><span class="material-symbols-outlined">sports_volleyball</span><p translate>Three-touch rule</p></div>
+					<div><span class="material-symbols-outlined">map</span><p translate>Court zones</p></div>
+					<div><span class="material-symbols-outlined">quiz</span><p translate>Quick quiz</p></div>
+				</div>
+			</div>
+			<div class="floating-card floating-card--bottom">
+				<strong>98%</strong>
+				<span translate>quiz accuracy</span>
+			</div>
+		</div>
+	</section>
+
+	<nav class="quick-tabs" aria-label="Volleyball rules sections">
+		<div>
+			@for (item of navItems; track item.id) {
+				<a [href]="'#' + item.id" [translate]="item.label"></a>
+			}
+		</div>
+	</nav>
+
+	<section id="basic-rules" class="section-wrap" aria-labelledby="basic-rules-title">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Basic Rules</p>
+			<h2 id="basic-rules-title" translate>Understand the rhythm of every rally</h2>
+			<p translate>Begin with the rules that decide almost every point, from clean contacts to rotation order.</p>
+		</div>
+		<div class="rules-grid">
+			@for (rule of rules; track rule.title) {
+				<article class="glass-card rule-card reveal">
+					<span class="icon-badge material-symbols-outlined" aria-hidden="true">{{ rule.icon }}</span>
+					<h3 [translate]="rule.title"></h3>
+					<p [translate]="rule.text"></p>
+					<details>
+						<summary translate>Coach note</summary>
+						@if (rule.detail) {
+							<p [translate]="rule.detail"></p>
+						}
+					</details>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section id="court-layout" class="section-wrap court-section" aria-labelledby="court-title">
+		<div class="section-heading text-left">
+			<p class="eyebrow" translate>Court Layout</p>
+			<h2 id="court-title" translate>Tap the court to learn each zone</h2>
+			<p translate>The full indoor court is 18 x 9 meters, divided by the net with attack lines three meters from center.</p>
+		</div>
+		<div class="court-panel glass-card reveal">
+			<svg viewBox="0 0 100 100" role="img" aria-labelledby="court-svg-title">
+				<title id="court-svg-title">Interactive volleyball court diagram</title>
+				<rect x="4" y="4" width="92" height="92" rx="4"></rect>
+				<line x1="4" y1="68" x2="96" y2="68"></line>
+				<line x1="4" y1="46" x2="96" y2="46"></line>
+				<line x1="35" y1="16" x2="35" y2="96"></line>
+				<line x1="65" y1="16" x2="65" y2="96"></line>
+				@for (zone of courtZones; track zone.id) {
+					<rect
+						class="court-zone"
+						[class.is-active]="activeCourtZone() === zone.id"
+						[attr.x]="zone.x"
+						[attr.y]="zone.y"
+						[attr.width]="zone.width"
+						[attr.height]="zone.height"
+						rx="3"
+						tabindex="0"
+						[attr.aria-label]="zone.label"
+						(mouseenter)="selectCourtZone(zone.id)"
+						(focus)="selectCourtZone(zone.id)"
+					></rect>
+				}
+			</svg>
+			<div class="court-info">
+				<span translate>Active zone</span>
+				<strong [translate]="activeCourtZone()"></strong>
+				<p translate>Hover or focus any highlighted area to inspect service zones, rows, attack line, and net position.</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="positions" class="section-wrap" aria-labelledby="positions-title">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Player Positions</p>
+			<h2 id="positions-title" translate>Learn what every role owns on court</h2>
+		</div>
+		<div class="position-grid">
+			@for (position of positions; track position.title) {
+				<article class="glass-card position-card reveal">
+					<span class="icon-badge material-symbols-outlined" aria-hidden="true">{{ position.icon }}</span>
+					<h3 [translate]="position.title"></h3>
+					<p [translate]="position.role"></p>
+					<ul>
+						@for (skill of position.skills; track skill) {
+							<li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span [translate]="skill"></span></li>
+						}
+					</ul>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section id="scoring" class="section-wrap scoring-section" aria-labelledby="scoring-title">
+		<div class="scoreboard glass-card reveal">
+			<p translate>Live example</p>
+			<div class="score-row">
+				<div><span translate>VolleyStart</span><strong>25</strong></div>
+				<div><span translate>Rivals</span><strong>23</strong></div>
+			</div>
+			<div class="set-flow">
+				<span class="is-won">25</span><span>22</span><span class="is-won">25</span><span>20</span><span class="is-live">12</span>
+			</div>
+		</div>
+		<div class="section-heading text-left">
+			<p class="eyebrow" translate>Scoring System</p>
+			<h2 id="scoring-title" translate>Rally scoring makes every ball matter</h2>
+			<p translate>Indoor sets are usually played to 25 points with a two-point lead. Deciding sets are often played to 15.</p>
+			<div class="learning-list">
+				<span translate>Rally point on every play</span>
+				<span translate>Win by two points</span>
+				<span translate>Best of five indoor match flow</span>
+				<span translate>Tie-break set to 15</span>
+			</div>
+		</div>
+	</section>
+
+	<section id="fouls" class="section-wrap" aria-labelledby="fouls-title">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Common Fouls</p>
+			<h2 id="fouls-title" translate>Spot faults before they cost a rally</h2>
+		</div>
+		<div class="foul-grid">
+			@for (foul of fouls; track foul.title) {
+				<article class="glass-card foul-card reveal">
+					<span class="material-symbols-outlined" aria-hidden="true">{{ foul.icon }}</span>
+					<h3 [translate]="foul.title"></h3>
+					<p [translate]="foul.text"></p>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section id="signals" class="section-wrap" aria-labelledby="signals-title">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Referee Signals</p>
+			<h2 id="signals-title" translate>Read the official language of the match</h2>
+		</div>
+		<div class="signal-grid">
+			@for (signal of signals; track signal.title) {
+				<article class="glass-card signal-card reveal">
+					<span class="signal-icon material-symbols-outlined" aria-hidden="true">{{ signal.icon }}</span>
+					<h3 [translate]="signal.title"></h3>
+					<p [translate]="signal.text"></p>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section id="beach" class="section-wrap" aria-labelledby="beach-title">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Beach Volleyball</p>
+			<h2 id="beach-title" translate>Indoor and beach rules at a glance</h2>
+		</div>
+		<div class="comparison glass-card reveal" role="table" aria-label="Indoor volleyball versus beach volleyball">
+			<div class="comparison-head" role="row">
+				<span role="columnheader" translate>Rule</span>
+				<span role="columnheader" translate>Indoor Volleyball</span>
+				<span role="columnheader" translate>Beach Volleyball</span>
+			</div>
+			@for (row of comparison; track row.label) {
+				<div class="comparison-row" role="row">
+					<strong role="cell" [translate]="row.label"></strong>
+					<span role="cell" [translate]="row.indoor"></span>
+					<span role="cell" [translate]="row.beach"></span>
+				</div>
+			}
+		</div>
+	</section>
+
+	<section id="quiz" class="section-wrap quiz-section" aria-labelledby="quiz-title">
+		<div class="section-heading text-left">
+			<p class="eyebrow" translate>Interactive Quiz</p>
+			<h2 id="quiz-title" translate>Test your rule instincts</h2>
+			<p translate>Answer short volleyball situations and build confidence before match day.</p>
+		</div>
+		<div class="quiz-card glass-card reveal">
+			<div class="quiz-top">
+				<span>{{ activeQuizIndex() + 1 }} / {{ quiz.length }}</span>
+				<strong>{{ score() }} pts</strong>
+			</div>
+			<div class="quiz-progress"><span [style.width.%]="quizProgress()"></span></div>
+
+			@if (!quizFinished()) {
+				<h3 [translate]="currentQuestion().question"></h3>
+				<div class="quiz-options">
+					@for (option of currentQuestion().options; track option; let index = $index) {
+						<button
+							type="button"
+							[class]="optionState(index)"
+							[attr.aria-pressed]="selectedAnswer() === index"
+							(click)="answerQuiz(index)"
+						>
+							<span [translate]="option"></span>
+						</button>
+					}
+				</div>
+				<button class="quiz-next" type="button" [disabled]="selectedAnswer() === null" (click)="nextQuestion()" translate>Next question</button>
+			} @else {
+				<div class="quiz-result">
+					<span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+					<h3 translate>Quiz complete</h3>
+					<p><span translate>Your score</span>: {{ score() }} / {{ quiz.length }}</p>
+					<button class="quiz-next" type="button" (click)="restartQuiz()" translate>Restart quiz</button>
+				</div>
+			}
+		</div>
+	</section>
+
+	<section id="faq" class="section-wrap" aria-labelledby="faq-title">
+		<div class="faq-shell glass-card reveal">
+			<div class="section-heading text-left">
+				<p class="eyebrow" translate>FAQ</p>
+				<h2 id="faq-title" translate>Questions players ask first</h2>
+			</div>
+			<div class="faq-list">
+				@for (item of faqs; track item.question) {
+					<details>
+						<summary [translate]="item.question"></summary>
+						<p [translate]="item.answer"></p>
+					</details>
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section-wrap pb-16">
+		<div class="final-cta reveal">
+			<p class="eyebrow" translate>Ready to play smarter</p>
+			<h2 translate>Start your volleyball journey today.</h2>
+			<div class="hero-actions">
+				<a class="cta cta--primary" href="#basic-rules"><span translate>Start Training</span></a>
+				<a class="cta cta--secondary" href="#signals"><span translate>Explore Tutorials</span></a>
+			</div>
+		</div>
+	</section>
+</section>
