@@ -1,67 +1,60 @@
-<footer class="border-t border-[var(--c-border)] bg-[var(--c-bg-secondary)]">
-	<div class="mx-auto grid max-w-[var(--container)] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.8fr)] lg:gap-16">
-		<div class="grid gap-5 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-start">
-			<div
-				class="overflow-hidden rounded-[calc(var(--radius-card)*1.8)] border border-[var(--c-border)] bg-[var(--c-bg-primary)] p-3 shadow-[var(--shadow-sm)]"
-			>
-				<img
-					class="h-auto w-full rounded-[calc(var(--radius-card)*1.1)] object-cover"
-					[src]="companyImage()"
-					[attr.alt]="companyImageAlt()"
-					loading="lazy"
-					decoding="async"
-				/>
-			</div>
-
-			<div>
-				<p
-					class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--c-text-muted)]"
-					translate
+<footer id="footer" class="border-t border-white/10 bg-[#06101f] text-white">
+	<div class="mx-auto grid max-w-[var(--container)] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(10rem,0.6fr))]">
+		<div>
+			<a class="inline-flex items-center gap-3" routerLink="/">
+				<span
+					class="grid h-10 w-10 place-items-center rounded-lg bg-[linear-gradient(135deg,#256eff,#ff8a2a)] text-lg font-black text-white"
+					aria-hidden="true"
 				>
-					About company
-				</p>
-				@if (company().name) {
-					<p class="mt-3 text-xl font-semibold text-[var(--c-text-strong)]">
-						{{ company().name }}
-					</p>
-				}
-				<p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--c-text)]">
-					{{ company().description }}
-				</p>
-			</div>
+					V
+				</span>
+				<span class="text-lg font-black">{{ company().name || 'VolleyStart' }}</span>
+			</a>
+			<p class="mt-4 max-w-md text-sm leading-7 text-white/66">
+				{{ company().description }}
+			</p>
 		</div>
 
-		<div class="flex flex-col gap-4">
-			<p
-				class="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--c-text-muted)]"
-				translate
-			>
-				Pages
-			</p>
-			<nav [translate]="{ ariaLabel: 'Pages footer navigation' }">
+		<div>
+			<p class="text-sm font-black text-[#ffb13d]" translate>Navigation</p>
+			<nav class="mt-4" aria-label="Footer navigation">
 				<ul class="space-y-3">
-
 					@for (page of pageLinks(); track page.path) {
 						<li>
 							<a
-								class="theme-focus inline-flex rounded-md text-base font-medium text-[var(--c-text-strong)] transition-colors duration-150 hover:text-[var(--c-primary)]"
-								[routerLink]="page.path"
-								[translate]="page.label"
+								class="theme-focus inline-flex rounded-md text-sm font-semibold text-white/76 transition-colors duration-150 hover:text-[#ffb13d]"
+								[href]="page.path"
 							>
+								<span [translate]="page.label"></span>
 							</a>
 						</li>
 					}
 				</ul>
 			</nav>
 		</div>
+
+		<div>
+			<p class="text-sm font-black text-[#ffb13d]" translate>Social</p>
+			<ul class="mt-4 space-y-3">
+				<li><a class="text-sm font-semibold text-white/76 hover:text-[#ffb13d]" href="https://instagram.com" rel="noreferrer" target="_blank">Instagram</a></li>
+				<li><a class="text-sm font-semibold text-white/76 hover:text-[#ffb13d]" href="https://www.tiktok.com" rel="noreferrer" target="_blank">TikTok</a></li>
+				<li><a class="text-sm font-semibold text-white/76 hover:text-[#ffb13d]" href="https://www.youtube.com" rel="noreferrer" target="_blank">YouTube</a></li>
+			</ul>
+		</div>
+
+		<div>
+			<p class="text-sm font-black text-[#ffb13d]" translate>Contacts</p>
+			<ul class="mt-4 space-y-3 text-sm font-semibold text-white/76">
+				<li><a class="hover:text-[#ffb13d]" href="mailto:hello@valleystart.app">hello@valleystart.app</a></li>
+				<li><a class="hover:text-[#ffb13d]" href="tel:+380000000000">+38 000 000 00 00</a></li>
+				<li translate>Kamianets-Podilskyi, Ukraine</li>
+			</ul>
+		</div>
 	</div>
 
-	<div class="border-t border-[var(--c-border)]">
-		<div class="mx-auto flex max-w-[var(--container)] px-4 py-4 text-sm text-[var(--c-text-muted)] sm:px-6">
-			<p>
-				&copy; {{ currentYear }} {{ company().name || company().title }}.
-				<span translate>All rights reserved.</span>
-			</p>
+	<div class="border-t border-white/10">
+		<div class="mx-auto flex max-w-[var(--container)] px-4 py-4 text-sm text-white/56 sm:px-6">
+			<p>&copy; {{ currentYear }} {{ company().name || 'VolleyStart' }}. <span translate>All rights reserved.</span></p>
 		</div>
 	</div>
 </footer>

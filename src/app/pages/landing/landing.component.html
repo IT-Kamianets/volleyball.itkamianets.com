@@ -1,91 +1,273 @@
-<section class="relative overflow-hidden">
-	<div class="landing-mesh" aria-hidden="true"></div>
-	<div class="landing-orb landing-orb--primary" aria-hidden="true"></div>
-	<div class="landing-orb landing-orb--secondary" aria-hidden="true"></div>
+<section class="landing-page relative isolate overflow-hidden">
+	<div class="volley-grid" aria-hidden="true"></div>
+	<div class="volley-ball volley-ball--one" aria-hidden="true"></div>
+	<div class="volley-ball volley-ball--two" aria-hidden="true"></div>
+	<div class="volley-ball volley-ball--three" aria-hidden="true"></div>
 
-	<div class="relative mx-auto max-w-[var(--container)] px-4 py-8 sm:px-6 sm:py-12">
-		<section
-			class="overflow-hidden rounded-[calc(var(--radius-card)*2.4)] border border-[color:color-mix(in_srgb,var(--c-border)_72%,transparent)] bg-[color:color-mix(in_srgb,var(--c-bg-secondary)_84%,transparent)] p-6 shadow-[var(--shadow-md)] backdrop-blur-xl sm:p-8 lg:p-10"
-		>
-			<p
-				class="inline-flex items-center gap-2 rounded-full border border-[color:color-mix(in_srgb,var(--c-border)_72%,transparent)] bg-[color:color-mix(in_srgb,var(--c-bg-primary)_76%,transparent)] px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[var(--c-text-muted)]"
-			>
-				<span
-					class="h-2 w-2 rounded-full bg-[var(--c-primary)] shadow-[0_0_0_6px_color-mix(in_srgb,var(--c-primary)_14%,transparent)]"
-					aria-hidden="true"
-				></span>
-				<span translate>Bootstrap, company, language</span>
+	<section class="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-[var(--container)] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(21rem,0.82fr)] lg:py-16">
+		<div class="max-w-3xl">
+			<p class="eyebrow reveal" translate>VolleyStart · volleyball learning app</p>
+
+			<h1 class="reveal mt-5 max-w-4xl text-5xl font-bold leading-[0.95] tracking-normal text-white sm:text-6xl lg:text-7xl" translate>
+				Навчайся волейболу легко та сучасно
+			</h1>
+
+			<p class="reveal mt-6 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl" translate>
+				Правила, тренування, тактики та розвиток навичок в одному застосунку
 			</p>
 
-			<div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)]">
-				<div class="max-w-3xl">
-					<h1
-						class="text-4xl font-semibold tracking-[-0.04em] text-[var(--c-text-strong)] sm:text-5xl lg:text-6xl"
-					>
-						@if (company().name) {
-							{{ company().name }}
-						} @else {
-							<span translate>Company profile is ready for bootstrap data.</span>
-						}
-					</h1>
+			<div class="reveal mt-8 flex flex-col gap-3 sm:flex-row">
+				<a class="cta cta--primary" href="#pricing" aria-label="Спробувати VolleyStart">
+					<span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+					<span translate>Спробувати</span>
+				</a>
+				<a class="cta cta--secondary" href="#features">
+					<span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+					<span translate>Дізнатись більше</span>
+				</a>
+			</div>
 
-					<p
-						class="mt-5 max-w-2xl text-base leading-8 text-[var(--c-text)] sm:text-lg"
-						translate
-					>
-						This starter now keeps only the core runtime pieces: app bootstrap, company state, and multilingual switching. The rest of the demo feature surface has been removed.
-					</p>
+			<div class="reveal mt-9 grid max-w-2xl grid-cols-3 gap-3">
+				<div class="metric">
+					<strong>120+</strong>
+					<span translate>вправ</span>
+				</div>
+				<div class="metric">
+					<strong>8</strong>
+					<span translate>режимів</span>
+				</div>
+				<div class="metric">
+					<strong>24/7</strong>
+					<span translate>AI тренер</span>
+				</div>
+			</div>
+		</div>
 
-					<div class="mt-8 flex flex-wrap gap-3">
-						<span
-							class="inline-flex min-h-12 items-center rounded-full bg-[var(--c-primary)] px-5 py-3 text-sm font-semibold text-white"
-						>
-							<span translate>SSR-safe bootstrap</span>
-						</span>
-						<span
-							class="inline-flex min-h-12 items-center rounded-full border border-[var(--c-border)] bg-[color:color-mix(in_srgb,var(--c-bg-primary)_78%,transparent)] px-5 py-3 text-sm font-semibold text-[var(--c-text-strong)]"
-						>
-							<span translate>Company signal state</span>
-						</span>
-						<span
-							class="inline-flex min-h-12 items-center rounded-full border border-[var(--c-border)] bg-[color:color-mix(in_srgb,var(--c-bg-primary)_78%,transparent)] px-5 py-3 text-sm font-semibold text-[var(--c-text-strong)]"
-						>
-							<span translate>Language switching</span>
-						</span>
+		<div class="reveal phone-stage" aria-label="Макет мобільного застосунку VolleyStart">
+			<div class="phone-glow" aria-hidden="true"></div>
+			<div class="phone-mockup">
+				<div class="phone-top">
+					<span></span>
+					<span></span>
+				</div>
+				<div class="app-card app-card--hero">
+					<p>Today training</p>
+					<h2>Jump Serve</h2>
+					<div class="progress-line"><span style="width: 74%"></span></div>
+				</div>
+				<div class="app-grid">
+					<div>
+						<strong>21</strong>
+						<span>streak</span>
+					</div>
+					<div>
+						<strong>92%</strong>
+						<span>accuracy</span>
 					</div>
 				</div>
-
-				<div
-					class="rounded-[calc(var(--radius-card)*2)] border border-[color:color-mix(in_srgb,var(--c-border)_72%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--c-bg-secondary)_96%,transparent),color-mix(in_srgb,var(--c-bg-primary)_92%,transparent))] p-5 shadow-[var(--shadow-sm)]"
-				>
-					<p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--c-text-muted)]">
-						<span translate>Company bootstrap state</span>
-					</p>
-
-					<div class="mt-5 space-y-4">
-						<div class="rounded-[calc(var(--radius-card)*1.4)] bg-[var(--c-bg-primary)] p-4">
-							<p class="text-sm text-[var(--c-text-muted)]" translate>Company name</p>
-							<p class="mt-2 text-lg font-semibold text-[var(--c-text-strong)]">
-								@if (company().name) {
-									{{ company().name }}
-								} @else {
-									<span translate>Using environment fallback</span>
-								}
-							</p>
+				<div class="lesson-list">
+					<div>
+						<span class="material-symbols-outlined" aria-hidden="true">sports_volleyball</span>
+						<div>
+							<strong>Serve basics</strong>
+							<p>12 min · beginner</p>
 						</div>
-
-						<div
-							class="rounded-[calc(var(--radius-card)*1.4)] border border-[color:color-mix(in_srgb,var(--c-border)_70%,transparent)] bg-[color:color-mix(in_srgb,var(--c-bg-primary)_82%,transparent)] p-4 text-sm leading-7 text-[var(--c-text)]"
-						>
-							@if (company().description) {
-								{{ company().description }}
-							} @else {
-								<span translate>Company description is available from bootstrap state.</span>
-							}
+					</div>
+					<div>
+						<span class="material-symbols-outlined" aria-hidden="true">groups</span>
+						<div>
+							<strong>Team rotation</strong>
+							<p>8 min · tactics</p>
+						</div>
+					</div>
+					<div>
+						<span class="material-symbols-outlined" aria-hidden="true">psychology</span>
+						<div>
+							<strong>AI coach tip</strong>
+							<p>Improve receive footwork</p>
 						</div>
 					</div>
 				</div>
 			</div>
-		</section>
-	</div>
+		</div>
+	</section>
+
+	<section id="features" class="section-wrap">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Features</p>
+			<h2 translate>Усе для швидкого прогресу на майданчику</h2>
+			<p translate>Мінімалістичний інтерфейс, короткі уроки, гейміфікація та корисні підказки для щоденного тренування.</p>
+		</div>
+
+		<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+			@for (feature of features; track feature.title) {
+				<article class="feature-card reveal">
+					<span class="icon-badge material-symbols-outlined" aria-hidden="true">{{ feature.icon }}</span>
+					<h3 [translate]="feature.title"></h3>
+					<p [translate]="feature.text"></p>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section id="training" class="section-wrap grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+		<div class="section-heading text-left">
+			<p class="eyebrow" translate>Training</p>
+			<h2 translate>Тренування, прогрес і streak system в одному ритмі</h2>
+			<p translate>Кожне заняття має ціль, тривалість, рівень складності й видимий результат. VolleyStart допомагає не випадати з темпу.</p>
+		</div>
+
+		<div class="training-panel reveal">
+			<div class="training-header">
+				<div>
+					<p>Weekly plan</p>
+					<strong>Power + reaction</strong>
+				</div>
+				<span>74%</span>
+			</div>
+			<div class="training-bars" aria-hidden="true">
+				<span style="height: 42%"></span>
+				<span style="height: 68%"></span>
+				<span style="height: 55%"></span>
+				<span style="height: 86%"></span>
+				<span style="height: 73%"></span>
+				<span style="height: 91%"></span>
+				<span style="height: 60%"></span>
+			</div>
+			<div class="mt-5 grid gap-3 sm:grid-cols-3">
+				@for (stat of trainingStats; track stat.label) {
+					<div class="training-stat">
+						<strong>{{ stat.value }}</strong>
+						<span [translate]="stat.label"></span>
+						<p [translate]="stat.detail"></p>
+					</div>
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="benefits-band">
+		<div class="section-wrap py-14">
+			<div class="section-heading">
+				<p class="eyebrow" translate>Benefits</p>
+				<h2 translate>Волейбол розвиває тіло, швидкість мислення і командність</h2>
+			</div>
+			<div class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+				@for (benefit of benefits; track benefit) {
+					<div class="benefit-pill reveal">
+						<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+						<span [translate]="benefit"></span>
+					</div>
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section-wrap">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Players & Teams</p>
+			<h2 translate>Надихайся стилем топових гравців і збірних</h2>
+		</div>
+		<div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+			@for (player of players; track player.name) {
+				<article class="player-card reveal">
+					<div class="player-avatar" aria-hidden="true">{{ player.name.charAt(0) }}</div>
+					<p>{{ player.accent }}</p>
+					<h3>{{ player.name }}</h3>
+					<span [translate]="player.role"></span>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section class="section-wrap">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Screens</p>
+			<h2 translate>Макети екранів застосунку</h2>
+			<p translate>Home, Training, Rules, Profile і Glossary виглядають як частини одного швидкого спортивного досвіду.</p>
+		</div>
+		<div class="screens-row mt-10">
+			@for (screen of screens; track screen; let index = $index) {
+				<article class="screen-card reveal">
+					<div class="screen-top">
+						<span></span>
+						<strong>{{ screen }}</strong>
+					</div>
+					<div class="screen-visual" [class.screen-visual--active]="index === 1">
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section class="section-wrap">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Testimonials</p>
+			<h2 translate>Гравці відчувають прогрес уже в перші тижні</h2>
+		</div>
+		<div class="mt-10 grid gap-4 md:grid-cols-3">
+			@for (testimonial of testimonials; track testimonial.name) {
+				<blockquote class="testimonial-card reveal">
+					<p>“<span [translate]="testimonial.text"></span>”</p>
+					<footer [translate]="testimonial.name"></footer>
+				</blockquote>
+			}
+		</div>
+	</section>
+
+	<section id="pricing" class="section-wrap">
+		<div class="section-heading">
+			<p class="eyebrow" translate>Pricing</p>
+			<h2 translate>Обери план для свого темпу</h2>
+		</div>
+		<div class="mt-10 grid gap-4 lg:grid-cols-3">
+			@for (plan of pricing; track plan.name) {
+				<article class="price-card reveal" [class.price-card--highlight]="plan.highlight">
+					<p [translate]="plan.name"></p>
+					<h3>{{ plan.price }}</h3>
+					<span [translate]="plan.text"></span>
+					<ul>
+						@for (feature of plan.features; track feature) {
+							<li>
+								<span class="material-symbols-outlined" aria-hidden="true">done</span>
+								<span [translate]="feature"></span>
+							</li>
+						}
+					</ul>
+					<a class="price-button" href="#footer" translate>Почати</a>
+				</article>
+			}
+		</div>
+	</section>
+
+	<section class="section-wrap">
+		<div class="faq-shell reveal">
+			<div class="section-heading text-left">
+				<p class="eyebrow" translate>FAQ</p>
+				<h2 translate>Питання перед стартом</h2>
+			</div>
+			<div class="faq-list">
+				@for (item of faqs; track item.question) {
+					<details>
+						<summary [translate]="item.question"></summary>
+						<p [translate]="item.answer"></p>
+					</details>
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section-wrap pb-16">
+		<div class="final-cta reveal">
+			<p class="eyebrow" translate>Ready to play</p>
+			<h2 translate>Почни тренуватися розумніше вже сьогодні</h2>
+			<a class="cta cta--primary" href="#pricing">
+				<span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+				<span translate>Спробувати VolleyStart</span>
+			</a>
+		</div>
+	</section>
 </section>

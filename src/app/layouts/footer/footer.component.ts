@@ -21,12 +21,16 @@ export class FooterComponent {
 	protected readonly currentYear = new Date().getFullYear();
 	protected readonly pageLinks = computed<FooterPageLink[]>(() => [
 		{
-			label: 'Landing',
-			path: '/',
+			label: 'Features',
+			path: '/#features',
+		},
+		{
+			label: 'Training',
+			path: '/#training',
+		},
+		{
+			label: 'Pricing',
+			path: '/#pricing',
 		},
 	]);
-	protected readonly companyImage = computed(() => this.company().image || 'logo.png');
-	protected readonly companyImageAlt = computed(() =>
-		this.company().name ? this.company().name : 'Company image',
-	);
 }
